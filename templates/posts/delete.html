@@ -1,0 +1,6 @@
+<form action="" method='post'>
+    {% csrf_token %}
+    <p>want to delete '{{post.title}}'</p>
+    <button>delete</button>
+</form>
+<a href="{% url 'home'%}">cancel</a>

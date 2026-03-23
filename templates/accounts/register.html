@@ -1,0 +1,6 @@
+<form action="" method='post'>
+    {% csrf_token %}
+    {{form}}
+    <button>register</button>
+</form>
+<a href="{% url 'login'%}">login page</a>

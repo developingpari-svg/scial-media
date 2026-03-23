@@ -1,0 +1,30 @@
+{% if profile.image %}
+    <img src="{{ profile.image.url }}" alt="profile" width="333">
+{% else %}
+    <img src="" alt="profile">
+{% endif %}
+
+<p>Followers: {{ profile.user.follower.count }}</p>
+<p>Following: {{ profile.user.following.count }}</p>
+{% if request.user != user_profile %}
+        {% if is_following %}
+            <a href='{% url 'follow' profile.user.id%}'>Unfollow<a>
+        {% else %}
+            <a href='{% url 'follow' profile.user.id%}'>Follow</a>
+        {% endif %}
+{% endif %}
+
+
+
+<p>@{{ profile.username }}</p>
+
+{% if profile.first_name and profile.last_name %}
+    <p>{{ profile.first_name }} {{ profile.last_name }}</p>
+{% endif %}
+
+{% if profile.address %}
+    <p>Address: {{ profile.address }}</p>
+{% endif %}
+
+<a href="{% url 'edit_profile' %}">Edit Profile</a>
+<a href="{% url 'home' %}">Cancel</a>

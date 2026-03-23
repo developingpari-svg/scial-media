@@ -1,0 +1,33 @@
+<h1>home page</h1>
+
+<p> you are logged as @{{request.user.username}}</p>
+{% if user.is_authenticated %}
+<a href="{% url 'logout'%}">logout</a>
+{% else %}
+<a href="{% url 'login'%}">login</a>
+<a href="{% url 'register'%}">register</a>
+{% endif %}
+
+<a href="{% url 'profile' request.user.id%}">your profile</a>
+<a href="{% url 'create_post'%}">create post</a>
+<br>
+{% for post in posts %}
+<a href="{% url 'profile' post.user.id%}">@{{post.user.username}}</a>
+<h3>{{post.title}}</h3>
+<p>{{post.content}}</p>
+<p>{{post.created_at}}</p>
+{% if post.image %}
+
+<img src="{{post.image.url}}" alt="post image" width='333'>
+{% else %}
+<img src="" alt="post image">
+{% endif %}
+{% if post.liked %}
+    <a href="{% url 'like_post' post.id %}">unlike {{ post.likes.count }}</a>
+{% else %}
+    <a href="{% url 'like_post' post.id %}">like {{ post.likes.count }}</a>
+{% endif %}
+<br>
+{% empty%}
+<p> no posts have create</p>
+{% endfor %}

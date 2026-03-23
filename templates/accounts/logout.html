@@ -1,0 +1,6 @@
+<form action="" method='post'>
+    {% csrf_token %}
+    <p>sure to logout</p>
+    <button>logout</button>
+</form>
+<a href="{% url 'home'%}">cancel</a>

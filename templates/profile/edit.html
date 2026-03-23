@@ -1,0 +1,6 @@
+<form action="" method='post' enctype='multipart/form-data'>
+    {% csrf_token %}
+    {{form}}
+    <button>edit</button>
+</form>
+<a href="{% url 'profile' request.user.id%}">cancel</a>
